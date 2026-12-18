@@ -27,7 +27,7 @@ spec:
           allowPrivilegeEscalation: false
           capabilities:
             drop:
-              - ALL
+            - ALL
           privileged: false
           readOnlyRootFilesystem: true
         image: us-central1-docker.pkg.dev/kcna-2026-demos/fleet-scope/currencyservice:v0.10.7-brotli1@sha256:27b7e7373e7c7a2b82d5a6934edb5f034a88cf36b7c48c95c044f5dbcf151a02
@@ -36,9 +36,9 @@ spec:
           containerPort: 7000
         env:
         - name: PORT
-          value: "7000"
+          value: '7000'
         - name: DISABLE_PROFILER
-          value: "1"
+          value: '1'
         readinessProbe:
           grpc:
             port: 7000
@@ -52,6 +52,7 @@ spec:
           limits:
             cpu: 200m
             memory: 128Mi
+      automountServiceAccountToken: false
 ---
 apiVersion: v1
 kind: Service
