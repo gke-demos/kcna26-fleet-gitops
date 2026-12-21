@@ -15,6 +15,7 @@ spec:
         app: shippingservice
     spec:
       serviceAccountName: shippingservice
+      automountServiceAccountToken: false
       securityContext:
         fsGroup: 1000
         runAsGroup: 1000
