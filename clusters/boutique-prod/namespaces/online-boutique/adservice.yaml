@@ -27,7 +27,7 @@ spec:
           allowPrivilegeEscalation: false
           capabilities:
             drop:
-              - ALL
+            - ALL
           privileged: false
           readOnlyRootFilesystem: true
         image: us-central1-docker.pkg.dev/kcna-2026-demos/fleet-scope/adservice:v0.10.7-brotli1@sha256:de76ef69779da5238c1a7ef40a8727d42d011c193b3920db13c48c85e0aefc3a
@@ -35,7 +35,7 @@ spec:
         - containerPort: 9555
         env:
         - name: PORT
-          value: "9555"
+          value: '9555'
         resources:
           requests:
             cpu: 200m
@@ -53,6 +53,7 @@ spec:
           periodSeconds: 15
           grpc:
             port: 9555
+      automountServiceAccountToken: false
 ---
 apiVersion: v1
 kind: Service
